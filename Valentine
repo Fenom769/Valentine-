@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One Important Question 💌</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff5f9e, #ffc3d9);
+      font-family: 'Comic Sans MS', cursive;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.3em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.1em;
+      opacity: 0.95;
+    }
+
+    button {
+      font-size: 1.1em;
+      padding: 14px 36px;
+      margin: 15px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    #yes {
+      background: #2dff9c;
+      box-shadow: 0 0 20px rgba(45,255,156,0.7);
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+    }
+
+    #no {
+      background: #ff3b3b;
+      position: absolute;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 4s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-10vh); }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Hey… 💖</h1>
+<p>I have a very important question</p>
+
+<button id="yes" onclick="yes()">Yes 💕</button>
+<button id="no" onclick="no()">No 🙃</button>
+
+<script>
+  const noTexts = [
+    "Wait… think again 😅",
+    "Hmm, that didn’t feel right 🤨",
+    "Are you suuure? 👀",
+    "Okay but… what if you click YES? 😌",
+    "At this point you’re just teasing 😭"
+  ];
+
+  let count = 0;
+
+  function no() {
+    const b = document.getElementById("no");
+    b.style.left = Math.random() * 80 + "%";
+    b.style.top = Math.random() * 80 + "%";
+    alert(noTexts[count % noTexts.length]);
+    count++;
+  }
+
+  function yes() {
+    document.body.innerHTML = `
+      <h1>YAY 💘</h1>
+      <p>
+        Will you be my Valentine? 🌹<br><br>
+        I promise laughs, snacks, and being annoying in the best way 😌
+      </p>
+    `;
+  }
+
+  // floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }, 300);
+</script>
+
+</body>
+</html>
